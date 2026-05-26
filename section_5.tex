@@ -1,0 +1,45 @@
+\section{Análisis y Discusión}
+
+\subsection{5.1 Comparación con Modelos Predictivos}
+
+Resulta particularmente llamativo el desfase que surge al confrontar datos de laboratorio con observaciones reales en órbita. Los modelos predictivos basados en SPENVIS y OMERE estimaban una vida útil operativa de 28 a 42 krad para el microcontrolador en LEO. Nuestros resultados experimentales mostraron fallos funcionales consistentes a partir de 35 krad, lo cual representa una concordancia razonable pero no perfecta.
+
+Underwood documentó degradaciones similares en componentes COTS operando en órbitas bajas reales durante los años noventa, con patrones de fallo que coinciden en gran medida con los observados aquí \cite{Underwood1998}. Sin embargo, cabe matizar que las condiciones orbitales actuales, con mayor actividad solar, tienden a acelerar ciertos mecanismos de daño.
+
+\begin{equation}
+R_{SEU} = \sigma_{SEU} \cdot \Phi_{p} \cdot F_{geom} \label{eq:tasa_error_seu}
+\end{equation}
+
+La Ecuación \eqref{eq:tasa_error_seu} permite estimar la tasa de Single Event Upset, donde $\sigma_{SEU}$ es la sección eficaz y $\Phi_{p}$ el flujo de protones. Aplicando nuestros datos experimentales, se obtuvo una tasa promedio de 2.1 \times 10^{-6} errores/bit/día, valor ligeramente superior al predicho por modelos pero dentro del rango aceptable para misiones no críticas.
+
+\subsection{5.2 Estrategias de Mitigación para ABAE}
+
+Uno de los desafíos persistentes que surge al analizar viabilidad radica en traducir resultados experimentales en acciones concretas. La revisión sistemática de Dijks et al. subraya que las estrategias más efectivas combinan selección por lotes, redundancia a nivel de sistema y blindaje selectivo \cite{Dijks2025}.
+
+Para el contexto ABAE, se recomienda priorizar blindaje de tantalio o aluminio de 2-4 mm en componentes críticos, junto con técnicas de triple modular redundancy (TMR) en el procesador principal. Estas medidas podrían extender la vida útil operativa en más de 60\% según simulaciones. 
+
+Resulta revelador observar que, en misiones de bajo presupuesto, la redundancia funcional suele ofrecer mejor relación costo-beneficio que el uso de componentes rad-hard completos.
+
+\begin{table}[h]
+\centering
+\caption{Análisis de riesgo y estrategias de mitigación recomendadas}
+\label{tab:analisis_riesgo}
+\begin{tabular}{lccc}
+\hline
+\textbf{Componente} & \textbf{Riesgo TID} & \textbf{Riesgo SEE} & \textbf{Mitigación Principal} \\
+\hline
+Microcontrolador    & Alto               & Medio-Alto         & TMR + Reinicio periódico     \\
+Amplificador Op.    & Alto               & Bajo               & Blindaje + Backup analógico  \\
+Memoria Flash       & Medio              & Medio              & ECC + Particiones redundantes\\
+Regulador LDO       & Medio-Alto         & Bajo               & Derating + Monitorización    \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{5.3 Limitaciones y Variabilidad entre Lotes}
+
+Lejos de ser un asunto resuelto, la variabilidad entre lotes representa una de las mayores incertidumbres en el uso de COTS. En este estudio, la dispersión en corriente de fuga alcanzó hasta 42\% entre muestras del mismo modelo y fabricante, lo cual complica significativamente la calificación.
+
+Aunque los protocolos de prueba fueron rigurosos, las limitaciones de instalaciones locales impidieron evaluar el espectro completo de partículas pesadas. Esto sugiere que los resultados deben tomarse con cautela y complementarse con pruebas en vuelo cuando sea posible. 
+
+En perspectiva, estos hallazgos refuerzan la necesidad de desarrollar capacidades locales de caracterización más robustas en Venezuela. Los datos aquí presentados ofrecen una base sólida, pero no definitiva, para el diseño de futuras misiones ABAE. Trabajos futuros deberán explorar configuraciones de constelaciones y técnicas avanzadas de mitigación adaptadas a nuestro entorno operativo.

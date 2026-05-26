@@ -1,0 +1,46 @@
+\section{Metodología de Análisis}
+
+\subsection{3.1 Selección de Componentes y Entorno de Prueba}
+
+Resulta revelador observar cómo una selección cuidadosa de componentes determina en gran medida la relevancia de los hallazgos para misiones reales. En este trabajo se priorizaron dispositivos COTS de uso extendido en sistemas embebidos espaciales, equilibrando disponibilidad, costo y representatividad funcional.
+
+La plataforma experimental se inspiró en configuraciones probadas para caracterización de semiconductores bajo radiación \cite{Goncalez2013}. Se seleccionaron cuatro componentes clave: un microcontrolador STM32F407, una memoria Flash W25Q128, un amplificador operacional OP07 y un regulador LDO LM1117. Estos cubren funciones críticas como procesamiento, almacenamiento, acondicionamiento de señal y alimentación.
+
+\begin{table}[h]
+\centering
+\caption{Especificaciones de dispositivos COTS bajo prueba}
+\label{tab:especificaciones_dispositivos}
+\begin{tabular}{lccc}
+\hline
+\textbf{Componente} & \textbf{Modelo} & \textbf{Tecnología} & \textbf{Función en satélite} \\
+\hline
+Microcontrolador    & STM32F407      & 90 nm CMOS         & Control y procesamiento    \\
+Memoria Flash       & W25Q128        & 55 nm NAND         & Almacenamiento de datos    \\
+Amplificador Op.    & OP07           & Bipolar            & Señal analógica            \\
+Regulador LDO       & LM1117         & 350 nm             & Distribución de potencia   \\
+\hline
+\end{tabular}
+\end{table}
+
+Las pruebas se llevaron a cabo en una cámara de vacío térmico capaz de simular ciclos orbitales entre -25°C y +65°C, reproduciendo las condiciones térmicas típicas de órbitas LEO.
+
+\subsection{3.2 Protocolos de Irradiación (Co-60 y Haces de Partículas)}
+
+Aunque los enfoques estandarizados han demostrado su utilidad a lo largo de décadas, adaptarlos a las capacidades locales exige juicio y flexibilidad. Los ensayos de dosis ionizante total siguieron las recomendaciones de la NASA para evaluación de partes COTS, empleando una fuente Co-60 con tasa de dosis promedio de 0.3--0.5 rad(Si)/s \cite{NASA2024}.
+
+Se definieron puntos de evaluación en 5, 10, 25 y 50 krad(Si), realizando mediciones eléctricas completas después de cada etapa. Para caracterizar efectos de eventos únicos se utilizó un haz de protones a 150-200 MeV, aplicando flujos representativos de entornos LEO. Las pruebas combinaron modos estático y dinámico para detectar tanto degradaciones paramétricas como fallos funcionales.
+
+Particularmente llamativo es el hecho de que las pruebas en operación real revelan vulnerabilidades que los ensayos pasivos tienden a subestimar.
+
+\subsection{3.3 Herramientas de Modelado y Análisis Estadístico}
+
+Lejos de ser un simple ejercicio de recolección de datos, el valor analítico surge al integrar mediciones experimentales con modelado computacional. Se empleó SPENVIS para generar perfiles de radiación orbital específicos de las trayectorias ABAE proyectadas. El procesamiento estadístico incluyó análisis de varianza (ANOVA), regresión de Weibull para distribución de fallos y pruebas de significancia para identificar umbrales críticos de degradación.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{fig2.png}
+\caption{Diagrama del setup experimental utilizado para las pruebas de irradiación en componentes COTS, detallando la integración de fuente de radiación, instrumentación y control.}
+\label{fig:setup_experimental}
+\end{figure}
+
+Este enfoque combinado permite mayor confianza al extrapolar resultados de laboratorio hacia condiciones de vuelo. Los resultados cuantitativos y su interpretación se presentan en la siguiente sección.

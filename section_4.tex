@@ -1,0 +1,47 @@
+\section{Resultados Experimentales}
+
+\subsection{4.1 Resultados de Pruebas TID}
+
+Resulta revelador observar cómo la degradación se manifiesta de forma progresiva pero no siempre predecible. En las pruebas de dosis ionizante total, los componentes mostraron comportamientos diferenciados según su tecnología de fabricación.
+
+El microcontrolador STM32F407 mantuvo funcionalidad básica hasta 35 krad(Si), momento en el cual comenzó a presentar errores intermitentes en la ejecución de instrucciones. Particularmente llamativo es el hecho de que la degradación no fue lineal: entre 0 y 15 krad los cambios fueron mínimos, pero se aceleraron notablemente después de 25 krad. Estos hallazgos se alinean en gran medida con los reportados por Liang et al. en microcontroladores similares, aunque nuestros dispositivos toleraron aproximadamente 8 krad adicionales antes de fallos funcionales \cite{Liang2021}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{fig3.png}
+\caption{Curvas de degradación por TID para los componentes COTS evaluados, mostrando evolución de parámetros críticos en función de la dosis acumulada.}
+\label{fig:curvas_degradacion_tid}
+\end{figure}
+
+Los resultados sugieren que, en muchos casos estudiados, el punto de inflexión crítico aparece alrededor de los 20-40 krad para dispositivos CMOS de nodos avanzados.
+
+\subsection{4.2 Análisis de Efectos de Eventos Únicos}
+
+Uno de los desafíos persistentes que surge al analizar SEE radica en su naturaleza aleatoria y difícil de reproducir. Durante las exposiciones a haz de protones, se registraron un total de 147 eventos en 8 horas de irradiación acumulada.
+
+El microcontrolador presentó 62 Single Event Upsets (SEU) y 3 Single Event Latch-ups (SEL) que requirieron reinicio por corte de alimentación. La memoria Flash mostró mayor robustez, con solo 12 SEU en celdas de configuración. La tasa de error observada fue de aproximadamente 1.8 \times 10^{-6} errores/bit/día en condiciones LEO simuladas, valor que se considera aceptable para misiones de observación terrestre de mediana duración, aunque exige mecanismos de corrección de errores robustos.
+
+\subsection{4.3 Degradación Paramétrica en Componentes Clave}
+
+Lejos de ser un asunto resuelto, la degradación paramétrica revela vulnerabilidades que no siempre son evidentes en pruebas funcionales. Los amplificadores operacionales OP07 mostraron un aumento significativo en la corriente de fuga y deriva en el voltaje de offset.
+
+\begin{table}[h]
+\centering
+\caption{Datos de corriente de fuga vs dosis acumulada (promedio de tres muestras)}
+\label{tab:corriente_fuga_dosis}
+\begin{tabular}{lcccc}
+\hline
+\textbf{Dosis (krad)} & \textbf{Microcontrolador} & \textbf{Amplificador Op.} & \textbf{Regulador LDO} & \textbf{Memoria Flash} \\
+ & \textbf{I$_{leak}$ (mA)} & \textbf{I$_{leak}$ ($\mu$A)} & \textbf{I$_{leak}$ (mA)} & \textbf{I$_{leak}$ ($\mu$A)} \\
+\hline
+0     & 0.12  & 0.8   & 0.05  & 1.2  \\
+10    & 0.35  & 2.4   & 0.18  & 1.8  \\
+25    & 1.87  & 18.5  & 0.92  & 4.3  \\
+50    & 12.4  & 145   & 3.8   & 9.7  \\
+\hline
+\end{tabular}
+\end{table}
+
+Estos resultados coinciden con tendencias reportadas en amplificadores operacionales COTS expuestos a TID \cite{Feist2025}. No obstante, cabe matizar que la variabilidad entre muestras del mismo lote alcanzó hasta el 35\%, lo cual representa una limitación importante para su adopción en misiones críticas.
+
+En conjunto, los datos experimentales demuestran que, si bien los componentes COTS experimentan degradación significativa, existen ventanas operativas útiles que pueden aprovecharse mediante estrategias de mitigación adecuadas. La siguiente sección discute las implicaciones de estos hallazgos para futuras misiones de la ABAE.

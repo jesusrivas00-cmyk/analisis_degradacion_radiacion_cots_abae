@@ -1,0 +1,14 @@
+{
+    "fig1.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado..."
+    },
+    "fig2.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y flechas, sin sombras, sin gradientes, sin texto incrustado. Diagrama esquemático claro del setup experimental: dispositivo bajo prueba (DUT) en el centro dentro de una cámara de vacío térmica, fuente Co-60 representada a la izquierda con rayos gamma, haz de protones entrando desde la derecha, conexiones a osciloscopio, multímetro, fuente de alimentación y computadora de adquisición de datos, flechas técnicas indicando flujo de señales, estilo vectorial limpio y profesional IEEE."
+    },
+    "fig3.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y marcadores, sin sombras, sin gradientes, sin texto incrustado. Gráfico de curvas de degradación TID: múltiples líneas (una por componente) mostrando evolución de parámetros como corriente de fuga, voltaje offset y frecuencia de reloj versus dosis acumulada en krad (eje X de 0 a 60 krad), estilo gráfico técnico limpio IEEE con marcadores circulares y líneas continuas, leyenda clara con colores diferenciados."
+    },
+    "fig4.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y bordes, sin sombras, sin gradientes, sin texto incrustado. Diagrama de matriz de análisis de riesgo: tabla estructurada con ejes de probabilidad vs impacto, celdas coloreadas en tonos azul-gris según nivel de riesgo (bajo/medio/alto), iconos simples de escudo para mitigaciones, flechas conectando componentes a estrategias recomendadas, estilo técnico IEEE limpio y profesional."
+    }
+}

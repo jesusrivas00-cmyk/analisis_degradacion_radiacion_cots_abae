@@ -1,0 +1,48 @@
+\section{Introducción}
+
+\subsection{1.1 Motivación y Relevancia para ABAE}
+
+Resulta particularmente llamativo observar cómo las agencias espaciales de naciones emergentes enfrentan una disyuntiva cada vez más apremiante. Por un lado, la necesidad de desarrollar capacidades propias en órbita; por otro, los elevados costos que implican los componentes rad-hard tradicionales. En este contexto, los dispositivos Commercial Off-The-Shelf (COTS) emergen como una alternativa estratégica para la Agencia Bolivariana para Actividades Espaciales. 
+
+Aunque los enfoques convencionales han priorizado componentes endurecidos contra radiación, la realidad presupuestaria venezolana demanda soluciones más accesibles sin sacrificar confiabilidad operativa. Estudios recientes demuestran que componentes COTS pueden alcanzar niveles aceptables de desempeño en entornos LEO cuando se implementan estrategias adecuadas de selección y mitigación \cite{Gutierrez2023}. Esta viabilidad técnica resulta especialmente relevante para la ABAE, que proyecta misiones de observación terrestre y comunicaciones en órbitas bajas y medias. 
+
+La reducción de costos —en algunos casos superior al 70\%— permite reasignar recursos hacia integración de sistemas y capacitación local, fortaleciendo la soberanía tecnológica nacional.
+
+\subsection{1.2 Problemática de Componentes COTS en Entornos Espaciales}
+
+Uno de los desafíos persistentes que surge al considerar componentes COTS radica en su interacción con el ambiente radiativo espacial. Estos dispositivos, diseñados para entornos terrestres benignos, exhiben vulnerabilidad ante tres mecanismos principales: dosis ionizante total (TID), efectos de eventos únicos (SEE) y daño por desplazamiento (DD). 
+
+En muchos casos estudiados, la degradación paramétrica aparece de forma gradual pero inexorable, afectando parámetros críticos como corriente de fuga, tensión umbral y tiempos de conmutación. No obstante, cabe matizar que no todos los componentes responden de igual manera; la variabilidad entre lotes de fabricación complica considerablemente la calificación. 
+
+El marco de evaluación de riesgos propuesto por Budroweit destaca precisamente esta complejidad, subrayando la necesidad de análisis específicos según la órbita y duración de la misión \cite{Budroweit2021}. Para la ABAE, esta problemática adquiere mayor peso dada la exposición prolongada prevista en futuras constelaciones satelitales.
+
+\subsection{1.3 Objetivos e Hipótesis}
+
+Lejos de ser un asunto resuelto, la literatura reciente sugiere que todavía existen brechas importantes en la caracterización de COTS para misiones en contextos latinoamericanos. Este trabajo busca contribuir precisamente en esa dirección.
+
+Los objetivos principales del presente estudio consisten en analizar los mecanismos de degradación por radiación en componentes COTS representativos, evaluar su comportamiento bajo condiciones simuladas de órbitas LEO y GEO, y proponer estrategias de mitigación adaptadas a las capacidades técnicas de la ABAE. Se plantea la hipótesis de que, mediante una adecuada selección por lotes combinada con técnicas de redundancia y blindaje selectivo, es posible alcanzar confiabilidades operativas superiores al 85\% en misiones de hasta tres años en LEO.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{fig1.png}
+\caption{Entorno de radiación en órbitas LEO mostrando flujos típicos de protones y electrones energéticos (Fuente: elaboración propia basada en modelos estándar).}
+\label{fig:entorno_radiacion_leo}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Comparación entre componentes Rad-Hard y COTS en aplicaciones espaciales}
+\label{tab:comparacion_radhard_cots}
+\begin{tabular}{lcc}
+\hline
+\textbf{Aspecto} & \textbf{Rad-Hard} & \textbf{COTS} \\
+\hline
+Costo relativo & Alto (1x) & Bajo (0.1--0.3x) \\
+Disponibilidad & Limitada & Amplia \\
+Tolerancia TID & >100 krad & Variable (1--50 krad) \\
+Desarrollo & Largo & Corto \\
+\hline
+\end{tabular}
+\end{table}
+
+Este análisis se respalda en estudios IEEE recientes que reportan degradación controlada en componentes COTS bajo condiciones reales de vuelo \cite{Brunetti2024}. Los siguientes capítulos desarrollan la metodología experimental y los resultados obtenidos.

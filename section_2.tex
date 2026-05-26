@@ -1,0 +1,44 @@
+\section{Antecedentes y Estado del Arte}
+
+\subsection{2.1 Efectos de Radiación: TID, SEE y DD}
+
+Particularmente llamativo es el hecho de que tres mecanismos distintos de interacción con la radiación determinen en gran medida el destino de cualquier componente expuesto en órbita. El primero, la dosis ionizante total (TID), acumula daño a lo largo del tiempo mediante la generación de cargas atrapadas en óxidos y interfaces. El segundo, los efectos de eventos únicos (SEE), provoca fallos instantáneos que van desde bit-flips transitorios hasta latch-up destructivos. Finalmente, el daño por desplazamiento (DD) altera la estructura cristalina del silicio, afectando principalmente dispositivos ópticos y bipolares.
+
+Aunque los modelos predictivos han avanzado notablemente, la variabilidad real sigue siendo alta. En muchos casos estudiados, componentes que superan pruebas TID controladas fallan prematuramente bajo flujos reales de partículas. No obstante, cabe matizar que estrategias de blindaje activo parecen ofrecer un camino prometedor para mitigar estos efectos en componentes COTS \cite{Simhony2025}. 
+
+\begin{equation}
+D = \int_{E_{\min}}^{E_{\max}} \Phi(E) \cdot \left( \frac{dE}{dx} \right) dE \label{eq:dosis_ionizante}
+\end{equation}
+
+La Ecuación \eqref{eq:dosis_ionizante} representa el modelo simplificado de dosis ionizante acumulada, donde $\Phi(E)$ corresponde al flujo de partículas según su energía. Su aplicación práctica requiere ajustes según la órbita específica.
+
+\subsection{2.2 Uso de COTS en Misiones LEO}
+
+Resulta revelador observar cómo la comunidad de SmallSats ha adoptado masivamente componentes comerciales en los últimos quince años. Lo que comenzó como una práctica experimental se ha convertido en una estrategia consolidada para reducir costos y tiempos de desarrollo. 
+
+Sin embargo, esta tendencia no está exenta de riesgos. Misiones en órbitas bajas enfrentan una combinación particularmente agresiva de protones y electrones atrapados. Sinclair y Dyer documentaron exhaustivamente estos trade-offs en SmallSats, destacando que, si bien los COTS permiten misiones viables económicamente, exigen una calificación rigurosa y estrategias de redundancia inteligente \cite{Sinclair2013}. 
+
+En el caso específico de la ABAE, esta aproximación resulta atractiva dada la necesidad de construir capacidades propias con recursos limitados, aunque exige un conocimiento profundo de las limitaciones inherentes de estos dispositivos.
+
+\subsection{2.3 Estado del Arte en Pruebas de Radiación}
+
+Lejos de ser un asunto resuelto, la caracterización experimental de componentes COTS continúa evolucionando con mayor sofisticación. Los protocolos tradicionales basados en fuentes Co-60 siguen siendo fundamentales, pero cada vez se complementan con pruebas de haces de partículas pesadas y simulaciones Monte Carlo.
+
+Un ejemplo representativo es el trabajo reciente de Treberspurg et al., quienes sometieron un On-Board Computer de CubeSat a pruebas TID acumulando hasta 50 krad(Si), reportando degradación significativa en consumo de potencia y estabilidad de reloj después de 30 krad \cite{Treberspurg2024}. Estos resultados cuantitativos resultan especialmente útiles para calibrar expectativas realistas.
+
+\begin{table}[h]
+\centering
+\caption{Resumen de estudios recientes sobre efectos TID en componentes COTS}
+\label{tab:resumen_tid_cots}
+\begin{tabular}{lccc}
+\hline
+\textbf{Referencia} & \textbf{Componente} & \textbf{Dosis Máx. (krad)} & \textbf{Degradación Principal} \\
+\hline
+Treberspurg2024     & OBC CubeSat        & 50                        & Consumo y estabilidad     \\
+Liang2021           & Microcontrolador   & 20                        & Corriente de fuga         \\
+Feist2025           & Amplificador Op.   & 100                       & Offset voltage            \\
+\hline
+\end{tabular}
+\end{table}
+
+A pesar de estos avances, persisten brechas notables en la literatura para contextos de misiones latinoamericanas. La mayoría de los estudios se centran en entornos institucionales de agencias espaciales consolidadas, dejando un vacío importante en cuanto a restricciones presupuestarias y operativas similares a las de la ABAE. Los capítulos siguientes abordan precisamente esta brecha mediante una metodología adaptada.
